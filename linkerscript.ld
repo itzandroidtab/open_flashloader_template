@@ -106,7 +106,7 @@ SECTIONS
     } > ram
 
     /* Data that needs to be initialized to 0 */
-    .bss (NOLOAD) :
+    .bss :
     {
         . = ALIGN(4);
         PROVIDE(__bss_start = .);
