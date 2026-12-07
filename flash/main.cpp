@@ -4,6 +4,15 @@
 #include "flash_os.hpp"
 
 /**
+ * @brief Function codes passed to Init() and UnInit()
+ */
+enum CmsisFunc {
+    CMSIS_ERASE = 1,
+    CMSIS_PROGRAM = 2,
+    CMSIS_VERIFY_READ = 3,
+};
+
+/**
  * @brief Helper function to get the minimum of two values
  * 
  * @tparam T 
@@ -44,7 +53,7 @@ int main() {
     static std::array<uint8_t, 512> buffer = {};
 
     // call the init function we want to erase
-    Init(FlashDevice.base_address, 0, 1);
+    Init(FlashDevice.base_address, 0, CMSIS_ERASE);
 
     // erase a sector
     const auto erase_result = EraseSector(FlashDevice.base_address);
@@ -56,10 +65,10 @@ int main() {
     }
 
     // uninit the flash with parameter erase
-    UnInit(1);
+    UnInit(CMSIS_ERASE);
 
     // call the init function we want to program
-    Init(FlashDevice.base_address, 0, 2);
+    Init(FlashDevice.base_address, 0, CMSIS_PROGRAM);
 
     // program a page
     const auto program_result = ProgramPage(
@@ -75,10 +84,10 @@ int main() {
     }
 
     // uninit the flash with parameter program
-    UnInit(2);
+    UnInit(CMSIS_PROGRAM);
 
     // call the init function we want to read
-    Init(FlashDevice.base_address, 0, 0);
+    Init(FlashDevice.base_address, 0, CMSIS_VERIFY_READ);
 
     // read back the data
     const auto read_result = SEGGER_OPEN_Read(
@@ -94,7 +103,7 @@ int main() {
     }
 
     // uninit the flash with parameter read
-    UnInit(0);
+    UnInit(CMSIS_VERIFY_READ);
 
     return 0;
 };
