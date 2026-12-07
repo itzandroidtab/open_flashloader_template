@@ -4,8 +4,7 @@
 #include "flash_os.hpp"
 
 /**
- * @brief Available 
- *  
+ * @brief Function codes passed to Init() and UnInit()
  */
 enum CmsisFunc {
     CMSIS_ERASE = 1,
